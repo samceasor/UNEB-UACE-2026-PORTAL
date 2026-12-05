@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Desk | UNEB UACE 2026</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="helpdesk.html">Help Desk</a></li>
+      <li><a href="malpractice.html">Malpractice Reporting</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+
+<section>
+  <h2>Candidate and Parent Help Desk</h2>
+  <p>Complete the form below to send an enquiry. Fields marked required must be completed.</p>
+  <form name="candidate-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return validateTopics()">
+    <input type="hidden" name="form-name" value="candidate-enquiry">
+    <p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
+    <label for="fullname">Full name *</label>
+    <input id="fullname" name="full_name" type="text" autocomplete="name" required>
+    <label for="email">Email address *</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="phone">Telephone number *</label>
+    <input id="phone" name="telephone" type="tel" pattern="(0[0-9]{9}|\+256[0-9]{9})" title="Enter a Ugandan number in the format 07XXXXXXXX or +2567XXXXXXXX." required>
+    <label for="index">UACE index number *</label>
+    <!-- Pattern defined for this prototype:  U followed by 8 digits, e.g. U12345678. Replace if UNEB specifies another official format. -->
+    <input id="index" name="uace_index" type="text" pattern="U[0-9]{8}" title="Use U followed by 8 digits, for example U12345678. This is a sample validation pattern." placeholder="U12345678" required>
+    <label for="district">District *</label>
+    <select id="district" name="district" required>
+      <option value="">Select your district</option>
+      <option>Kampala</option><option>Gulu</option><option>Mbarara</option>
+      <option>Wakiso</option><option>Lira</option><option>Mbale</option>
+      <option>Jinja</option><option>Masaka</option>
+    </select>
+    <fieldset>
+      <legend>I am contacting UNEB as *</legend>
+      <label><input type="radio" name="person_type" value="Candidate" required> Candidate</label>
+      <label><input type="radio" name="person_type" value="Parent"> Parent</label>
+      <label><input type="radio" name="person_type" value="School"> School</label>
+    </fieldset>
+    <fieldset>
+      <legend>Enquiry topic (select at least one) *</legend>
+      <label><input type="checkbox" name="topic" value="Timetable"> Timetable</label>
+      <label><input type="checkbox" name="topic" value="Exam rules"> Examination rules</label>
+      <label><input type="checkbox" name="topic" value="Malpractice"> Malpractice</label>
+      <label><input type="checkbox" name="topic" value="Results"> Results</label>
+      <label><input type="checkbox" name="topic" value="Other"> Other</label>
+    </fieldset>
+    <label for="message">Message *</label>
+    <textarea id="message" name="message" rows="6" required></textarea>
+    <button type="submit">Submit Enquiry</button>
+  </form>
+  <script>
+    function validateTopics() {
+      const topics = document.querySelectorAll('input[name="topic"]:checked');
+      if (topics.length === 0) {
+        alert("Please select at least one enquiry topic.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+  <p><a class="button" href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">UNEB SITE</a></p>
+</section>
+
+</main>
+<footer>
+  <p>Uganda National Examinations Board (UNEB)</p>
+  <p>Address: Plot 35, Martyrs Way, Ntinda, P.O. Box 7066, Kampala, Uganda.</p>
+  <p>Telephone: <a href="tel:+256414286635">+256 414 286635</a> |
+     Toll-free: <a href="tel:0800111427">0800 111 427</a> |
+     Email: <a href="mailto:uneb@uneb.ac.ug">uneb@uneb.ac.ug</a></p>
+  <p>&copy; 2026 UNEB UACE Candidate Support Portal. Student prototype.</p>
+</footer>
+</body>
+</html>
